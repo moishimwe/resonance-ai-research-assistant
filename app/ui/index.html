@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Research Assistant — Monk Technologies</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img src="/static/logo.png" alt="Monk Technologies" class="logo" onerror="this.style.display='none'" />
+    <h1>AI Research Assistant</h1>
+  </div>
+</header>
+
+<main>
+  <section class="input-card card">
+    <label for="question">What would you like to research?</label>
+    <textarea id="question" rows="3" placeholder="e.g. What are the latest advances in agentic AI architectures?"></textarea>
+    <button id="btn-research" onclick="startResearch()">Research</button>
+  </section>
+
+  <div class="panels">
+    <section class="card panel" id="progress-panel">
+      <h2>Progress</h2>
+      <ul id="step-log"></ul>
+    </section>
+    <section class="card panel" id="report-panel">
+      <h2>Report</h2>
+      <div id="report-content"><p class="placeholder">Your report will appear here.</p></div>
+    </section>
+  </div>
+</main>
+
+<script>
+async function startResearch() {
+  const question = document.getElementById('question').value.trim();
+  if (!question) return;
+
+  const btn = document.getElementById('btn-research');
+  const log = document.getElementById('step-log');
+  const reportDiv = document.getElementById('report-content');
+
+  btn.disabled = true;
+  btn.textContent = 'Researching…';
+  log.innerHTML = '';
+  reportDiv.innerHTML = '<p class="placeholder">Running…</p>';
+
+  const res = await fetch('/research', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({question})
+  });
+  const {thread_id} = await res.json();
+
+  const evtSource = new EventSource(`/stream/${thread_id}`);
+
+  evtSource.onmessage = function(e) {
+    if (e.data === '[DONE]') {
+      evtSource.close();
+      btn.disabled = false;
+      btn.textContent = 'Research';
+      return;
+    }
+
+    try {
+      const evt = JSON.parse(e.data);
+
+      if (evt.event === 'on_chain_end' && evt.data?.output?.step_log) {
+        log.innerHTML = '';
+        for (const entry of evt.data.output.step_log) {
+          const li = document.createElement('li');
+          li.textContent = entry;
+          log.appendChild(li);
+        }
+      }
+
+      if (evt.event === 'on_chain_end' && evt.data?.output?.report) {
+        let report = evt.data.output.report;
+        if (Array.isArray(report)) {
+          report = report
+            .filter(b => b.type === 'text')
+            .map(b => b.text || '')
+            .join('\n');
+        }
+        if (report) reportDiv.innerHTML = marked.parse(report);
+      }
+    } catch (_) {}
+  };
+
+  evtSource.onerror = function() {
+    evtSource.close();
+    btn.disabled = false;
+    btn.textContent = 'Research';
+  };
+}
+</script>
+
+</body>
+</html>

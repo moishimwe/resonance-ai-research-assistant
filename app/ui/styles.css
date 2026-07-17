@@ -1,0 +1,236 @@
+/* Monk Technologies — AI Research Assistant */
+
+:root {
+  --orange: #FF8A47;
+  --pink: #FF2E78;
+  --text: #16161C;
+  --bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --border: #E8E8EC;
+  --muted: #6E6E80;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --radius: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #F9F9FB;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+
+header {
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── Main ── */
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Cards ── */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+/* ── Input section ── */
+
+.input-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.input-card textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.input-card textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.input-card button {
+  margin-top: 0.75rem;
+  padding: 0.65rem 2rem;
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.input-card button:hover {
+  opacity: 0.9;
+}
+
+.input-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Panels ── */
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+}
+
+/* ── Progress log ── */
+
+#step-log {
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#step-log li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+
+#step-log li:last-child {
+  border-bottom: none;
+}
+
+/* ── Report ── */
+
+#report-content {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+#report-content .placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+#report-content h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#report-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+#report-content p {
+  margin-bottom: 0.75rem;
+}
+
+#report-content ul, #report-content ol {
+  margin: 0.5rem 0 0.75rem 1.5rem;
+}
+
+#report-content a {
+  color: var(--pink);
+  text-decoration: none;
+}
+
+#report-content a:hover {
+  text-decoration: underline;
+}
+
+#report-content blockquote {
+  border-left: 3px solid var(--orange);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: var(--muted);
+}
+
+#report-content code {
+  background: #F0F0F4;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+  }
+}
